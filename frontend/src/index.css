@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background: theme('colors.surface.50');
+    color: theme('colors.zinc.100');
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: theme('colors.brand.500' / 35%); color: white; }
+  :focus-visible {
+    outline: 2px solid theme('colors.brand.500');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+  /* Subtler scrollbar to match the dark UI */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: theme('colors.surface.100'); }
+  ::-webkit-scrollbar-thumb { background: theme('colors.surface.400'); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: theme('colors.brand.700'); }
+}
+
+@layer components {
+  /* Glass card surface used across the product. */
+  .iiq-card {
+    @apply rounded-2xl border border-surface-300/60 bg-surface-100/60 backdrop-blur-md shadow-soft;
+  }
+  .iiq-card-hover {
+    @apply transition-all duration-200 ease-brand hover:border-brand-500/50 hover:shadow-glow;
+  }
+  /* Gradient text for hero headlines. */
+  .iiq-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-300 via-brand-400 to-accent-400;
+  }
+  /* Subtle background grid for empty-state panels. */
+  .iiq-grid-bg {
+    @apply bg-grid-soft bg-[length:32px_32px];
+  }
+  /* AI-thinking shimmer used while an OpenAI request is in flight. */
+  .iiq-shimmer {
+    background: linear-gradient(110deg, rgba(139,92,246,0) 8%, rgba(139,92,246,0.35) 18%, rgba(6,182,212,0.35) 33%, rgba(139,92,246,0) 50%);
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+  /* Severity dot used in timelines and lists. */
+  .iiq-dot { @apply inline-block w-2 h-2 rounded-full; }
+}
